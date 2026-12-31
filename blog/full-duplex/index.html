@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Domi Listens While It Speaks — HySI Lab Blog</title>
+  <meta name="description" content="Follow 200 milliseconds of sound through the on-device full-duplex model that handles real-time human interruptions on a Mac.">
+  <link rel="icon" type="image/png" href="../../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="HySI Lab Home">
+        <img class="brand-mark" src="../../assets/images/logo.png" alt="HySI Lab Logo" width="36" height="36">
+        <div class="brand-text">
+          <span class="brand-name">HySI <span>Lab</span></span>
+        </div>
+      </a>
+      <nav class="site-nav" data-site-nav aria-label="Primary Navigation">
+        <a class="nav-link" href="../../">Home</a>
+        <a class="nav-link" href="../../research/">Research</a>
+        <a class="nav-link" href="../" aria-current="page">Blog</a>
+        <a class="nav-link" href="../../products/">Products</a>
+        <a class="nav-link" href="../../about/">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <header class="article-header">
+      <div class="container">
+        <a class="back-link" href="../">← Back to Technical Blog</a>
+        <div class="feature-badges">
+          <span class="badge">On-Device Edge AI</span>
+          <span class="badge badge-neutral">Systems Engineering · Full-Duplex</span>
+        </div>
+        <h1>How Domi Listens While It Speaks: Inside a 200ms On-Device Loop</h1>
+        <p class="article-lead-text">
+          Follow 200 milliseconds of audio through acoustic echo cancellation, feature pooling, and dual-stream KV-cached inference on Apple Silicon.
+        </p>
+        <div class="feature-links" style="margin-top:18px;">
+          <a class="chip-link primary-chip" href="../../products/">Explore Products &amp; Domi →</a>
+          <a class="chip-link" href="../introducing-aiui/">AIUI Design Essay →</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of Contents">
+        <h4>On This Page</h4>
+        <nav>
+          <a href="#overlap">1. When Two Voices Overlap</a>
+          <a href="#slice">2. A 200ms Slice of Sound</a>
+          <a href="#streams">3. Two Streams, One History</a>
+          <a href="#preempt">4. Preempting Old Audio</a>
+        </nav>
+      </aside>
+
+      <article class="article-prose">
+        <section id="overlap">
+          <h2>1. The Moment Two Voices Overlap</h2>
+          <p>
+            Suppose you ask why the sky is blue, and halfway through the explanation you interject: <em>“Explain it to a child.”</em> Turn-based voice assistants force you to press a mute button or wait until playback finishes. To collaborate like a real partner, Domi must listen continuously during speaker playback and separate your voice from its own output locally on your Mac.
+          </p>
+        </section>
+
+        <section id="slice">
+          <h2>2. A 200-Millisecond Slice of Sound</h2>
+          <p>
+            On macOS, mono microphone capture arrives in 100 ms frames while acoustic echo cancellation subtracts the outgoing speaker reference signal. Once streaming begins, the on-device audio encoder processes roughly 200 ms windows—emitting ten acoustic feature vectors that a projection layer pools into two 4,096-dimensional embeddings for the duplex model. Crucially, the model perceives vocal prosody and interruption cues <em>before</em> a full sentence is ever transcribed.
+          </p>
+        </section>
+
+        <section id="streams">
+          <h2>3. Two Streams Sharing One Attention Cache</h2>
+          <p>
+            At each step, two tightly coordinated heads operate over the shared conversation history: one updates the live transcript of user speech, while the control head decides whether to keep listening or begin speaking. By isolating same-instant positions while reusing the KV attention cache across streaming packets, Apple Silicon computes keys and values solely for newly arrived 200 ms frames.
+          </p>
+        </section>
+
+        <section id="preempt">
+          <h2>4. Clean Generation Numbers for Instant Preemption</h2>
+          <p>
+            As soon as a meaningful semantic interruption is detected, the runtime flushes queued playback buffers and increments an atomic synthesis generation counter—ensuring any in-flight audio chunks from the superseded answer are deterministically dropped without glitches.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <a href="../introducing-aiui/" style="color:var(--muted);font-weight:600;">← Previous: Introducing AIUI</a>
+        <a href="../aohp/" style="color:var(--brand);font-weight:600;">Back to AOHP →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

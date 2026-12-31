@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParaThinker: Native Parallel Thinking for LLM Test-Time Compute — HySI Lab Blog</title>
+  <meta name="description" content="ParaThinker overcomes sequential chain-of-thought Tunnel Vision by training LLMs to generate and synthesize diverse parallel reasoning paths in a single pass.">
+  <link rel="icon" type="image/png" href="../../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="HySI Lab Home">
+        <img class="brand-mark" src="../../assets/images/logo.png" alt="HySI Lab Logo" width="36" height="36">
+        <div class="brand-text">
+          <span class="brand-name">HySI <span>Lab</span></span>
+        </div>
+      </a>
+      <nav class="site-nav" data-site-nav aria-label="Primary Navigation">
+        <a class="nav-link" href="../../">Home</a>
+        <a class="nav-link" href="../../research/">Research</a>
+        <a class="nav-link" href="../" aria-current="page">Blog</a>
+        <a class="nav-link" href="../../products/">Products</a>
+        <a class="nav-link" href="../../about/">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="portal-pill" href="https://github.com/MobileLLM/ParaThinker" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <header class="article-header">
+      <div class="container">
+        <a class="back-link" href="../">← Back to Technical Blog</a>
+        <div class="feature-badges">
+          <span class="badge">EMNLP 2026</span>
+          <span class="badge badge-neutral">arXiv:2509.04475 · Parallel Reasoning</span>
+        </div>
+        <h1>ParaThinker: Native Parallel Thinking as a New Paradigm to Scale LLM Test-Time Compute</h1>
+        <p class="article-lead-text">
+          Sequential chain-of-thought hits a performance ceiling when early token mistakes lock the model into “Tunnel Vision.” ParaThinker scales test-time compute across width—enabling small edge-friendly models to outperform much larger sequential counterparts.
+        </p>
+        <div class="article-authors">
+          <strong>Authors:</strong> Hao Wen, Yifan Su, Feifei Zhang, Xinrui Wu, Yi Sun, Yunxin Liu, Yunhao Liu, Ya-Qin Zhang, Yuanchun Li*
+        </div>
+        <div class="feature-links" style="margin-top:18px;">
+          <a class="chip-link primary-chip" href="https://arxiv.org/abs/2509.04475" target="_blank" rel="noopener noreferrer">Read Paper (arXiv) ↗</a>
+          <a class="chip-link" href="https://github.com/MobileLLM/ParaThinker" target="_blank" rel="noopener noreferrer">Code &amp; vLLM Engine ↗</a>
+          <a class="chip-link" href="https://huggingface.co/Leslie04/ParaThinker-1.5B" target="_blank" rel="noopener noreferrer">HuggingFace Models ↗</a>
+        </div>
+
+        <figure class="article-hero-figure">
+          <img src="../../assets/images/parathinker_figmain.jpg" alt="ParaThinker Two-Stage Parallel Reasoning and Summarization Architecture">
+          <figcaption>Figure 1: Stage 1 decodes P parallel thought streams concurrently with isolated cross-thought masks and shared prompt KV cache; Stage 2 attends across all P KV caches to synthesize the final answer.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of Contents">
+        <h4>On This Page</h4>
+        <nav>
+          <a href="#tunnel-vision">1. The Tunnel Vision Bottleneck</a>
+          <a href="#mechanism">2. Native Thought Parallelism</a>
+          <a href="#results">3. Accuracy &amp; Latency Scaling</a>
+          <a href="#citation">4. Citation</a>
+        </nav>
+      </aside>
+
+      <article class="article-prose">
+        <section id="tunnel-vision">
+          <h2>1. Why Longer Sequential Chains Hit a Wall</h2>
+          <p>
+            Recent reasoning models scale test-time compute by generating tens of thousands of tokens sequentially. However, our empirical analysis reveals a fundamental structural bottleneck: <strong>Tunnel Vision</strong>. Once an autoregressive model commits to a flawed framing or algebraic misstep in its opening tokens, subsequent self-reflection tokens overwhelmingly remain trapped in that initial neighborhood, yielding rapidly diminishing returns despite high latency.
+          </p>
+        </section>
+
+        <section id="mechanism">
+          <h2>2. Scaling Width Natively Inside a Single Transformer</h2>
+          <p>
+            Unlike naive Best-of-N sampling—which duplicates memory and relies on brittle majority voting or external reward models—<strong>ParaThinker</strong> embeds parallel exploration and synthesis natively into the LLM’s architecture and custom vLLM engine:
+          </p>
+          <ul>
+            <li><strong>Control Tokens &amp; Thought Embeddings:</strong> Specialized control tokens (<code>&lt;think 1&gt;</code> … <code>&lt;think P&gt;</code>) paired with thought-specific positional embeddings steer each parallel branch toward genuinely diverse solution strategies (e.g., algebraic factoring vs. Rational Root Theorem vs. calculus analysis).</li>
+            <li><strong>Stage 1 — Isolated Parallel Decoding with Shared Prompt KV:</strong> All <em>P</em> branches reuse the input query’s KV cache while masking attention across sibling branches so no branch collapses onto another’s trajectory.</li>
+            <li><strong>Stage 2 — Cross-Path Synthesis:</strong> Upon entering <code>&lt;summary&gt;</code>, the attention mask opens across all <em>P</em> thought KV caches simultaneously, allowing the model itself to cross-verify intermediate steps and synthesize a superior final answer.</li>
+          </ul>
+        </section>
+
+        <section id="results">
+          <h2>3. Small Models Outperforming Larger Sequential Models</h2>
+          <ul>
+            <li><strong>+12.3% Average Accuracy Gain on 1.5B Models</strong> and <strong>+7.5% on 7B Models</strong> across AIME 2024/2025, AMC 2023, and MATH-500 with 8 parallel paths.</li>
+            <li><strong>Only 7.1% Latency Overhead:</strong> Because decoding is memory-bandwidth bound, our PagedAttention vLLM engine batches all <em>P</em> thought streams concurrently on GPU/NPU hardware—16 parallel paths take less than 2× the wall-clock time of a single sequential path.</li>
+            <li><strong>Edge-Ready Efficiency:</strong> Enables compact 1.5B–7B models suitable for edge–cloud deployment to rival much larger sequential reasoning models.</li>
+          </ul>
+        </section>
+
+        <section id="citation">
+          <h2>4. BibTeX Citation</h2>
+          <pre class="bibtex-block">@inproceedings{wen2026parathinker,
+  title={ParaThinker: Native Parallel Reasoning for Scaling LLM Test-Time Compute},
+  author={Wen, Hao and Su, Yifan and Zhang, Feifei and Wu, Xinrui and Sun, Yi and Liu, Yunxin and Liu, Yunhao and Zhang, Ya-Qin and Li, Yuanchun},
+  booktitle={Findings of the Association for Computational Linguistics: EMNLP 2026},
+  year={2026}
+}</pre>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <a href="../scalewob/" style="color:var(--muted);font-weight:600;">← Previous: ScaleWoB</a>
+        <a href="../introducing-aiui/" style="color:var(--brand);font-weight:600;">Next Post: Introducing AIUI →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

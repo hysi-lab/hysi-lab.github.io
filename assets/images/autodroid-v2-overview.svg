@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCF9FA"/>
+      <stop offset="100%" stop-color="#F4F1F3"/>
+    </linearGradient>
+    <linearGradient id="burgundy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9C2554"/>
+      <stop offset="100%" stop-color="#75183C"/>
+    </linearGradient>
+    <linearGradient id="slate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#262932"/>
+      <stop offset="100%" stop-color="#17191F"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#2C121D" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="540" rx="20" fill="url(#bg)"/>
+  <rect x="16" y="16" width="928" height="508" rx="16" stroke="#E7DCE0" stroke-width="1.5" fill="none"/>
+
+  <!-- Top Title Strip -->
+  <rect x="40" y="34" width="144" height="26" rx="13" fill="#F4E2E9"/>
+  <text x="112" y="51" text-anchor="middle" fill="#841E46" font-size="11.5" font-weight="700" letter-spacing="0.06em">AUTODROID-V2</text>
+  <text x="200" y="52" fill="#2A2D35" font-size="15" font-weight="650">Neuro-Symbolic GUI Automation via On-Device SLM Code Generation</text>
+
+  <!-- Stage 1: Offline App UI Documentation -->
+  <g filter="url(#cardShadow)">
+    <rect x="40" y="84" width="262" height="332" rx="16" fill="#FFFFFF" stroke="#E5E1E3"/>
+  </g>
+  <rect x="58" y="102" width="84" height="22" rx="6" fill="#F6EEF1"/>
+  <text x="100" y="117" text-anchor="middle" fill="#841E46" font-size="11" font-weight="700">STAGE 1</text>
+  <text x="58" y="148" fill="#181A20" font-size="16" font-weight="700">UI-Centric App Docs</text>
+  <text x="58" y="168" fill="#636672" font-size="12">Automated exploration &amp; symbolic</text>
+  <text x="58" y="184" fill="#636672" font-size="12">API synthesis from GUI traces</text>
+
+  <!-- Mini UI State Graph -->
+  <rect x="58" y="204" width="226" height="92" rx="10" fill="#FAF8F9" stroke="#EAE3E6"/>
+  <rect x="74" y="220" width="52" height="60" rx="7" fill="#FFFFFF" stroke="#C9A3B2" stroke-width="1.5"/>
+  <rect x="81" y="229" width="38" height="6" rx="3" fill="#841E46" opacity="0.75"/>
+  <rect x="81" y="240" width="28" height="5" rx="2.5" fill="#D7CED2"/>
+  <rect x="81" y="250" width="34" height="5" rx="2.5" fill="#D7CED2"/>
+  <rect x="81" y="264" width="22" height="8" rx="4" fill="#841E46"/>
+
+  <path d="M132 250H158" stroke="#841E46" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <polygon points="158,246 165,250 158,254" fill="#841E46"/>
+
+  <rect x="171" y="220" width="96" height="60" rx="7" fill="#FFFFFF" stroke="#D9D4D7" stroke-width="1.4"/>
+  <text x="181" y="238" fill="#841E46" font-size="10" font-family="ui-monospace, monospace" font-weight="700">AppDoc API</text>
+  <text x="181" y="253" fill="#464A54" font-size="9.5" font-family="ui-monospace, monospace">playlist.open()</text>
+  <text x="181" y="267" fill="#464A54" font-size="9.5" font-family="ui-monospace, monospace">track.add(name)</text>
+
+  <!-- Structured Doc Output -->
+  <rect x="58" y="312" width="226" height="84" rx="10" fill="#1E2028"/>
+  <text x="72" y="333" fill="#F2B8CE" font-size="10.5" font-family="ui-monospace, monospace"># Structured UI Manual</text>
+  <text x="72" y="351" fill="#E3E5EC" font-size="10.5" font-family="ui-monospace, monospace"> Element: SearchInput(id=4)</text>
+  <text x="72" y="368" fill="#A8B0C2" font-size="10.5" font-family="ui-monospace, monospace"> Transition -> ResultsView</text>
+  <text x="72" y="385" fill="#9EE0B8" font-size="10.5" font-family="ui-monospace, monospace"> Verified Task Demos (k=3)</text>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M304 250H342" stroke="#841E46" stroke-width="2.2"/>
+  <polygon points="340,244 351,250 340,256" fill="#841E46"/>
+
+  <!-- Stage 2: On-Device SLM Code Generator -->
+  <g filter="url(#cardShadow)">
+    <rect x="354" y="84" width="268" height="332" rx="16" fill="#FFFFFF" stroke="#D9B4C2" stroke-width="1.8"/>
+  </g>
+  <rect x="372" y="102" width="128" height="22" rx="6" fill="url(#burgundy)"/>
+  <text x="436" y="117" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">STAGE 2 · ON-DEVICE</text>
+  <text x="372" y="148" fill="#181A20" font-size="16" font-weight="700">SLM Script Synthesis</text>
+  <text x="372" y="168" fill="#636672" font-size="12">Single-shot multi-step Python</text>
+  <text x="372" y="184" fill="#636672" font-size="12">policy generation via local SLM</text>
+
+  <!-- User Intent Pill -->
+  <rect x="372" y="202" width="232" height="44" rx="10" fill="#FAF2F5" stroke="#E9CBD7"/>
+  <text x="386" y="220" fill="#841E46" font-size="10" font-weight="700">USER INSTRUCTION</text>
+  <text x="386" y="236" fill="#23252D" font-size="11.5" font-weight="550">“Delete all recordings older than May”</text>
+
+  <!-- Generated Script Block -->
+  <rect x="372" y="258" width="232" height="138" rx="10" fill="url(#slate)"/>
+  <circle cx="388" cy="274" r="4" fill="#E06C75"/>
+  <circle cx="401" cy="274" r="4" fill="#E5C07B"/>
+  <circle cx="414" cy="274" r="4" fill="#98C379"/>
+  <text x="432" y="278" fill="#8E95A5" font-size="10" font-family="ui-monospace, monospace">policy_script.py</text>
+  <text x="386" y="302" fill="#F2B8CE" font-size="10.8" font-family="ui-monospace, monospace">items = ui.list("Recordings")</text>
+  <text x="386" y="320" fill="#9CDCFE" font-size="10.8" font-family="ui-monospace, monospace">for</text>
+  <text x="412" y="320" fill="#E6E8EE" font-size="10.8" font-family="ui-monospace, monospace">rec</text>
+  <text x="438" y="320" fill="#9CDCFE" font-size="10.8" font-family="ui-monospace, monospace">in</text>
+  <text x="456" y="320" fill="#E6E8EE" font-size="10.8" font-family="ui-monospace, monospace">items:</text>
+  <text x="398" y="338" fill="#9CDCFE" font-size="10.8" font-family="ui-monospace, monospace">if</text>
+  <text x="415" y="338" fill="#E6E8EE" font-size="10.8" font-family="ui-monospace, monospace">rec.month &lt; 5:</text>
+  <text x="410" y="356" fill="#C3E88D" font-size="10.8" font-family="ui-monospace, monospace">rec.long_press()</text>
+  <text x="410" y="374" fill="#C3E88D" font-size="10.8" font-family="ui-monospace, monospace">ui.tap("Delete")</text>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M624 250H662" stroke="#841E46" stroke-width="2.2"/>
+  <polygon points="660,244 671,250 660,256" fill="#841E46"/>
+
+  <!-- Stage 3: Local Runtime & Validation -->
+  <g filter="url(#cardShadow)">
+    <rect x="674" y="84" width="246" height="332" rx="16" fill="#FFFFFF" stroke="#E5E1E3"/>
+  </g>
+  <rect x="692" y="102" width="110" height="22" rx="6" fill="#F6EEF1"/>
+  <text x="747" y="117" text-anchor="middle" fill="#841E46" font-size="11" font-weight="700">RUNTIME</text>
+  <text x="692" y="148" fill="#181A20" font-size="16" font-weight="700">Local Interpreter</text>
+  <text x="692" y="168" fill="#636672" font-size="12">Dynamic UI grounding, loop</text>
+  <text x="692" y="184" fill="#636672" font-size="12">execution &amp; safety guards</text>
+
+  <!-- Phone Frame -->
+  <rect x="725" y="202" width="144" height="194" rx="18" fill="#1B1D24" stroke="#393D4A" stroke-width="2"/>
+  <rect x="769" y="210" width="56" height="6" rx="3" fill="#343846"/>
+  <rect x="735" y="224" width="124" height="158" rx="10" fill="#FCFBFD"/>
+  <rect x="745" y="236" width="104" height="26" rx="6" fill="#F5E8ED"/>
+  <text x="755" y="253" fill="#841E46" font-size="10" font-weight="700">✓ Matched 14 items</text>
+  <rect x="745" y="270" width="104" height="24" rx="6" fill="#F3F4F6"/>
+  <text x="755" y="286" fill="#343741" font-size="10">Loop batch executed</text>
+  <rect x="745" y="302" width="104" height="24" rx="6" fill="#F3F4F6"/>
+  <text x="755" y="318" fill="#343741" font-size="10">Zero cloud roundtrips</text>
+  <rect x="745" y="340" width="104" height="30" rx="8" fill="url(#burgundy)"/>
+  <text x="797" y="359" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">Task Completed</text>
+
+  <!-- Bottom Metrics Bar -->
+  <rect x="40" y="436" width="880" height="68" rx="14" fill="#FFFFFF" stroke="#E5DCE0"/>
+  <text x="72" y="465" fill="#841E46" font-size="22" font-weight="750">−93.1%</text>
+  <text x="72" y="485" fill="#5D606B" font-size="12" font-weight="550">LLM Inference Latency</text>
+
+  <line x1="325" y1="450" x2="325" y2="490" stroke="#EAE4E6" stroke-width="1.5"/>
+  <text x="358" y="465" fill="#841E46" font-size="22" font-weight="750">−97.8%</text>
+  <text x="358" y="485" fill="#5D606B" font-size="12" font-weight="550">Input Token Consumption</text>
+
+  <line x1="620" y1="450" x2="620" y2="490" stroke="#EAE4E6" stroke-width="1.5"/>
+  <text x="652" y="465" fill="#181A20" font-size="18" font-weight="700">ACM MobiSys 2025</text>
+  <text x="652" y="485" fill="#841E46" font-size="12" font-weight="650">★ Best Artifact Award · 100% Local Privacy</text>
+</svg>

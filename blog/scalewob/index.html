@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScaleWoB: Large-Scale Environmental Synthesis for GUI Agents — HySI Lab Blog</title>
+  <meta name="description" content="ScaleWoB orchestrates coding agents to build 100+ backend-free web-based mobile, desktop, and automotive environments with 5,000+ verifiable tasks.">
+  <link rel="icon" type="image/png" href="../../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="HySI Lab Home">
+        <img class="brand-mark" src="../../assets/images/logo.png" alt="HySI Lab Logo" width="36" height="36">
+        <div class="brand-text">
+          <span class="brand-name">HySI <span>Lab</span></span>
+        </div>
+      </a>
+      <nav class="site-nav" data-site-nav aria-label="Primary Navigation">
+        <a class="nav-link" href="../../">Home</a>
+        <a class="nav-link" href="../../research/">Research</a>
+        <a class="nav-link" href="../" aria-current="page">Blog</a>
+        <a class="nav-link" href="../../products/">Products</a>
+        <a class="nav-link" href="../../about/">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="portal-pill" href="https://scalewob.github.io/" target="_blank" rel="noopener noreferrer">
+          <span>scalewob.github.io</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <header class="article-header">
+      <div class="container">
+        <a class="back-link" href="../">← Back to Technical Blog</a>
+        <div class="feature-badges">
+          <span class="badge">Agent Environments &amp; RL</span>
+          <span class="badge badge-neutral">arXiv:2605.25160 · May 2026</span>
+        </div>
+        <h1>ScaleWoB: Guiding GUI Agents with Coding Agents via Large-Scale Environmental Synthesis</h1>
+        <p class="article-lead-text">
+          How do we train and compare GUI agents fairly at massive scale? By turning coding agents into world-builders that synthesize lightweight, URL-resettable mobile, desktop, and vehicle cockpit interfaces with deterministic symbolic validators.
+        </p>
+        <div class="article-authors">
+          <strong>Authors:</strong> Guohong Liu, Jialei Ye, Pengzhi Gao, Wei Liu, Jian Luan, Yunxin Liu, Yuanchun Li
+        </div>
+        <div class="feature-links" style="margin-top:18px;">
+          <a class="chip-link primary-chip" href="https://scalewob.github.io/" target="_blank" rel="noopener noreferrer">Interactive Environments ↗</a>
+          <a class="chip-link" href="https://arxiv.org/abs/2605.25160" target="_blank" rel="noopener noreferrer">Read Paper (arXiv) ↗</a>
+          <a class="chip-link" href="https://github.com/ScaleWoB/ScaleWoB" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+
+        <figure class="article-hero-figure">
+          <img src="../../assets/images/scalewob.webp" alt="ScaleWoB Virtual Mobile, Desktop, and Vehicle Environments">
+          <figcaption>Figure 1: ScaleWoB spans synthesized Virtual Android, Virtual iOS, Virtual Mac Desktop, and Vehicle Cockpit OS environments served directly from lightweight URLs.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of Contents">
+        <h4>On This Page</h4>
+        <nav>
+          <a href="#problem">1. The Simulation Bottleneck</a>
+          <a href="#synthesis">2. Coding Agents as World Builders</a>
+          <a href="#scale">3. Cross-Platform Scope</a>
+          <a href="#citation">4. Citation</a>
+        </nav>
+      </aside>
+
+      <article class="article-prose">
+        <section id="problem">
+          <h2>1. Why Real VMs Struggle to Scale GUI Agent Training</h2>
+          <p>
+            Reinforcement learning and reproducible benchmarking for GUI agents require thousands of parallel rollouts from identical initial states with crisp, trustworthy reward signals. Yet real mobile emulators, desktop VMs, and live commercial apps are resource-heavy, drift over time due to network updates or account state, and rarely expose internal state hooks for exact reward verification.
+          </p>
+        </section>
+
+        <section id="synthesis">
+          <h2>2. Synthesizing Backend-Free Interfaces with Symbolic Rewards</h2>
+          <p>
+            <strong>ScaleWoB</strong> bridges coding intelligence and visual interaction intelligence:
+          </p>
+          <ul>
+            <li><strong>URL-Served Backend-Free Worlds:</strong> Coding agents synthesize high-fidelity interactive web replicas of complex software and operating systems—complete with client-side mock databases, multi-page state transitions, and realistic visual layouts—requiring zero Docker or VM containers.</li>
+            <li><strong>Deterministic Task Injection &amp; Rule-Based Validators:</strong> A dedicated task-injection agent instruments the application state directly with programmatic verifiers. Instead of relying on noisy LLM-as-a-judge heuristics on screenshots, ScaleWoB checks exact internal DOM/store invariants to return objective, reproducible rewards.</li>
+            <li><strong>Instant Reproducibility:</strong> Resetting an episode is as simple as reloading a URL with a deterministic seed, enabling side-by-side trajectory comparison across competing agents.</li>
+          </ul>
+        </section>
+
+        <section id="scale">
+          <h2>3. Cross-Platform Ecosystem Coverage</h2>
+          <p>
+            ScaleWoB currently encompasses <strong>100+ interactive environments</strong> and <strong>5,000+ verifiable tasks</strong> across three major device form factors:
+          </p>
+          <ul>
+            <li><strong>Mobile OS &amp; Apps:</strong> Virtual Android and Virtual iOS app launchers spanning 63+ simulated applications across 20+ everyday categories.</li>
+            <li><strong>Desktop Workspaces:</strong> Virtual macOS/PC desktop environments supporting window management, file operations, and productivity workflows.</li>
+            <li><strong>In-Vehicle Cockpit Systems:</strong> Interactive automotive HMI replicas (inspired by Xiaomi HyperOS, Tesla T-OS, BYD, Li Auto, and AITO cockpits) for testing multimodal in-car assistants safely.</li>
+          </ul>
+        </section>
+
+        <section id="citation">
+          <h2>4. BibTeX Citation</h2>
+          <pre class="bibtex-block">@article{liu2026scalewob,
+  title={ScaleWoB: Guiding GUI Agents with Coding Agents via Large-Scale Environmental Synthesis},
+  author={Liu, Guohong and Ye, Jialei and Gao, Pengzhi and Liu, Wei and Luan, Jian and Liu, Yunxin and Li, Yuanchun},
+  journal={arXiv preprint arXiv:2605.25160},
+  year={2026}
+}</pre>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <a href="../autodroid-v2/" style="color:var(--muted);font-weight:600;">← Previous: AutoDroid-V2</a>
+        <a href="../parathinker/" style="color:var(--brand);font-weight:600;">Next Post: ParaThinker →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

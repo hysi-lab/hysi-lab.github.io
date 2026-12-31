@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AOHP: An Open-Source OS-Level Agent Harness — HySI Lab Blog</title>
+  <meta name="description" content="AOHP elevates AI agents to first-class operating system actors on Android for personalized, efficient, and secure cross-app interaction.">
+  <link rel="icon" type="image/png" href="../../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="HySI Lab Home">
+        <img class="brand-mark" src="../../assets/images/logo.png" alt="HySI Lab Logo" width="36" height="36">
+        <div class="brand-text">
+          <span class="brand-name">HySI <span>Lab</span></span>
+        </div>
+      </a>
+      <nav class="site-nav" data-site-nav aria-label="Primary Navigation">
+        <a class="nav-link" href="../../">Home</a>
+        <a class="nav-link" href="../../research/">Research</a>
+        <a class="nav-link" href="../" aria-current="page">Blog</a>
+        <a class="nav-link" href="../../products/">Products</a>
+        <a class="nav-link" href="../../about/">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="portal-pill" href="https://github.com/aohp-os/aohp" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <header class="article-header">
+      <div class="container">
+        <a class="back-link" href="../">← Back to Technical Blog</a>
+        <div class="feature-badges">
+          <span class="badge">Agent OS &amp; Harness</span>
+          <span class="badge badge-neutral">arXiv:2606.23449 · June 2026</span>
+        </div>
+        <h1>AOHP: An Open-Source OS-Level Agent Harness for Personalized, Efficient, and Secure Interaction</h1>
+        <p class="article-lead-text">
+          Why forcing AI agents to impersonate human fingers on app-centric screens is an architectural dead end—and how AOHP rebuilds OS primitives atop AOSP so agents collaborate seamlessly and safely with users.
+        </p>
+        <div class="article-authors">
+          <strong>Authors:</strong> Shanhui Zhao*, Jiacheng Liu*, Guohong Liu*, Jichao Yan, Jialei Ye, Yuhao Yang, Hao Wen, Shizuo Tian, Yizhen Yuan, Yuxuan Chen, Yunxin Liu†, Ju Ren, Ya-Qin Zhang, Chao Huang, Yao Guo, Yuanchun Li†
+        </div>
+        <div class="feature-links" style="margin-top:18px;">
+          <a class="chip-link primary-chip" href="https://arxiv.org/abs/2606.23449" target="_blank" rel="noopener noreferrer">Read Paper (arXiv) ↗</a>
+          <a class="chip-link" href="https://github.com/aohp-os/aohp" target="_blank" rel="noopener noreferrer">Source Code (GitHub) ↗</a>
+        </div>
+
+        <figure class="article-hero-figure">
+          <img src="../../assets/images/aohp.webp" alt="AOHP Architectural Overview">
+          <figcaption>Figure 1: AOHP bridges personalized user workflows and the Android ecosystem via Efficient Agent Interfaces, System Memory/Skills, and Secure Information Flow Control.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of Contents">
+        <h4>On This Page</h4>
+        <nav>
+          <a href="#motivation">1. Beyond Screen Scraping</a>
+          <a href="#architecture">2. Three OS-Level Pillars</a>
+          <a href="#results">3. Quantitative Results</a>
+          <a href="#citation">4. Citation</a>
+        </nav>
+      </aside>
+
+      <article class="article-prose">
+        <section id="motivation">
+          <h2>1. Beyond App-Centric Screen Scraping</h2>
+          <p>
+            Modern mobile operating systems were engineered around a single assumption: a human user taps through isolated applications one foreground screen at a time. Today’s GUI agents inherit that exact bottleneck—hijacking the user’s active screen, parsing verbose accessibility trees or high-resolution screenshots at every step, and seeing raw plaintext passwords or private messages without system-level provenance control.
+          </p>
+          <p>
+            <strong>AOHP (Android Open Harness Project)</strong> takes a fundamentally hybrid systems approach: preserving full compatibility with existing Android apps and hardware atop the Android Open Source Project (AOSP) while introducing an OS-level <em>Agent Harness</em> that treats AI agents as first-class actors alongside human users.
+          </p>
+        </section>
+
+        <section id="architecture">
+          <h2>2. Three Architectural Pillars of AOHP</h2>
+          <ul>
+            <li><strong>Personalized Service Composition:</strong> AOHP maintains persistent profile memory, cross-service interaction history, and dynamic skill/UI utilities—allowing agents to synthesize personalized workflows (e.g., cross-platform travel planning or shopping aggregation) tailored to user preferences and consent boundaries.</li>
+            <li><strong>Efficient Agent Interfaces:</strong> Instead of serial foreground GUI scraping, AOHP exposes a <em>Unified Interaction Interface</em> spanning structured System APIs, CLI tools, pruned semantic UI trees, and virtual displays. Parallel background virtual screens allow agents to execute multi-app subtasks concurrently without blocking the human user’s foreground display.</li>
+            <li><strong>Secure Information Flow Control:</strong> Sensitive credentials and personal records are protected via OS-level <em>Sensitive Source Sanitization</em> (replacing secrets with opaque UUID handles before model exposure), <em>Trusted Vault Execution</em>, and fine-grained <em>Data-Flow Taint Tracking</em> across source-to-sink boundaries.</li>
+          </ul>
+
+          <div class="callout-box">
+            <p><strong>Hybrid Intelligence Insight:</strong> By combining neural agent planning with symbolic OS capability schemas and mandatory kernel/framework data-flow policies, AOHP lets humans delegate complex cross-app chores without surrendering screen control or data privacy.</p>
+          </div>
+        </section>
+
+        <section id="results">
+          <h2>3. Quantitative Evaluation Highlights</h2>
+          <p>
+            Across challenging multi-app mobile benchmarks, AOHP demonstrates substantial end-to-end improvements compared with conventional GUI-only agent execution environments:
+          </p>
+          <ul>
+            <li><strong>+21.12% Task Completion Rate</strong> (rising from 54.44% to 75.56% on complex cross-service tasks).</li>
+            <li><strong>−51.55% LLM Token Consumption</strong> and <strong>−44.21% Execution Duration</strong> on mutually completed tasks thanks to semantic UI pruning, unified file shortcuts, and parallel background virtual displays.</li>
+            <li><strong>High Security Compliance:</strong> Prevents plaintext leakage of sensitive tokens to cloud LLMs while maintaining seamless downstream task execution via trusted UUID de-referencing.</li>
+          </ul>
+        </section>
+
+        <section id="citation">
+          <h2>4. BibTeX Citation</h2>
+          <pre class="bibtex-block">@article{zhao2026aohp,
+  title={AOHP: An Open-Source OS-Level Agent Harness for Personalized, Efficient and Secure Interaction},
+  author={Zhao, Shanhui and Liu, Jiacheng and Liu, Guohong and Yan, Jichao and Ye, Jialei and Yang, Yuhao and Wen, Hao and Tian, Shizuo and Yuan, Yizhen and Chen, Yuxuan and Liu, Yunxin and Ren, Ju and Zhang, Ya-Qin and Huang, Chao and Guo, Yao and Li, Yuanchun},
+  journal={arXiv preprint arXiv:2606.23449},
+  year={2026}
+}</pre>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; 2026 Hybrid SuperIntelligence Lab (HySI Lab) · Tsinghua University (AIR)</span>
+        <a href="../autodroid-v2/" style="color:var(--brand);font-weight:600;">Next Post: AutoDroid-V2 →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

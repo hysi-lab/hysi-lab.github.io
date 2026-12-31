@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIUI: A New Interface Between People and Software — HySI Lab Blog</title>
+  <meta name="description" content="What a simple 'wait' and pointing gesture reveal about designing human-AI interfaces that share visual context and know when to speak.">
+  <link rel="icon" type="image/png" href="../../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="HySI Lab Home">
+        <img class="brand-mark" src="../../assets/images/logo.png" alt="HySI Lab Logo" width="36" height="36">
+        <div class="brand-text">
+          <span class="brand-name">HySI <span>Lab</span></span>
+        </div>
+      </a>
+      <nav class="site-nav" data-site-nav aria-label="Primary Navigation">
+        <a class="nav-link" href="../../">Home</a>
+        <a class="nav-link" href="../../research/">Research</a>
+        <a class="nav-link" href="../" aria-current="page">Blog</a>
+        <a class="nav-link" href="../../products/">Products</a>
+        <a class="nav-link" href="../../about/">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <header class="article-header">
+      <div class="container">
+        <a class="back-link" href="../">← Back to Technical Blog</a>
+        <div class="feature-badges">
+          <span class="badge">Human-AI Synergy</span>
+          <span class="badge badge-neutral">Interface Design · AIUI</span>
+        </div>
+        <h1>AIUI: A New Interface Between People, Agents, and Software</h1>
+        <p class="article-lead-text">
+          What a simple “wait” tells us about designing collaborative software that shares your screen context, listens continuously, and knows when to speak.
+        </p>
+        <div class="feature-links" style="margin-top:18px;">
+          <a class="chip-link primary-chip" href="../../products/">Explore Products &amp; Domi →</a>
+          <a class="chip-link" href="../full-duplex/">Full-Duplex Engineering Note →</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of Contents">
+        <h4>On This Page</h4>
+        <nav>
+          <a href="#sec-1">1. What happens when you say “wait”?</a>
+          <a href="#sec-2">2. From actions to intent</a>
+          <a href="#sec-3">3. When should software speak?</a>
+          <a href="#sec-4">4. Starting with voice &amp; gesture</a>
+        </nav>
+      </aside>
+
+      <article class="article-prose">
+        <section id="sec-1">
+          <h2>1. What Happens When You Say “Wait”?</h2>
+          <p>
+            Imagine listening to a walkthrough while reviewing a technical paper and wanting to revisit a chart. With a conventional GUI, you pause playback, grab the mouse, and scrub back. With a human colleague sitting beside you, you simply say <em>“wait”</em> and point toward the bottom-left corner.
+          </p>
+          <p>
+            Notice what you never had to specify: you never named a file path, a page index, or an (x, y) coordinate. Your colleague saw the same screen and heard the conversation leading up to that moment. At HySI Lab, we believe collaborative software should resolve those same natural human cues.
+          </p>
+        </section>
+
+        <section id="sec-2">
+          <h2>2. From Low-Level Actions to Shared Intent</h2>
+          <p>
+            Text user interfaces (TUIs) gave humans command words and keys to invoke programs. Graphical user interfaces (GUIs) gave us windows, icons, and pointers to manipulate visible objects directly.
+          </p>
+          <p>
+            We call the next layer <strong>AIUI</strong>—an interface sitting symbiotically between people, software, and AI agents. Each modality carries what it expresses best: a written term supplies an exact identifier, a spoken word signals an immediate shift in intent, and a pointing gesture grounds the target object on screen. AIUI fuses these cues together and asks concisely whenever ambiguity remains.
+          </p>
+        </section>
+
+        <section id="sec-3">
+          <h2>3. When Should Software Speak?</h2>
+          <p>
+            Human–AI collaboration requires respecting human attention. Suppose a background analysis finishes while you are presenting. Ordinarily, a silent badge is best. Yet if the newly computed figure contradicts the number you are quoting aloud right now, a gentle, timely interjection becomes genuinely helpful.
+          </p>
+          <div class="callout-box">
+            <p><strong>Three Design Questions Guiding AIUI:</strong> What currently holds the user’s attention? Does new information warrant an interruption? And can the human steer or correct the agent in just a few spoken words?</p>
+          </div>
+        </section>
+
+        <section id="sec-4">
+          <h2>4. Starting with Full-Duplex Voice &amp; Screen Grounding</h2>
+          <p>
+            Our <strong>Domi</strong> macOS beta brings this philosophy into daily practice—listening continuously while answering so you can interrupt or redirect mid-thought, while uniting screen grounding, pointing gestures, and cross-device memory (ScreenMem) into a unified human-augmenting workspace.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <a href="../parathinker/" style="color:var(--muted);font-weight:600;">← Previous: ParaThinker</a>
+        <a href="../full-duplex/" style="color:var(--brand);font-weight:600;">Next Post: Full-Duplex Voice →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

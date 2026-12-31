@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoDroid-V2: On-Device SLM GUI Agents via Code Generation — HySI Lab Blog</title>
+  <meta name="description" content="AutoDroid-V2 (MobiSys 2025 Best Artifact Award) boosts on-device small language model GUI agents through UI-centric documentation and multi-step script generation.">
+  <link rel="icon" type="image/png" href="../../assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <div class="read-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../../" aria-label="HySI Lab Home">
+        <img class="brand-mark" src="../../assets/images/logo.png" alt="HySI Lab Logo" width="36" height="36">
+        <div class="brand-text">
+          <span class="brand-name">HySI <span>Lab</span></span>
+        </div>
+      </a>
+      <nav class="site-nav" data-site-nav aria-label="Primary Navigation">
+        <a class="nav-link" href="../../">Home</a>
+        <a class="nav-link" href="../../research/">Research</a>
+        <a class="nav-link" href="../" aria-current="page">Blog</a>
+        <a class="nav-link" href="../../products/">Products</a>
+        <a class="nav-link" href="../../about/">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="portal-pill" href="https://github.com/MobileLLM/AutoDroid-V2" target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <header class="article-header">
+      <div class="container">
+        <a class="back-link" href="../">← Back to Technical Blog</a>
+        <div class="feature-badges">
+          <span class="badge">ACM MobiSys 2025</span>
+          <span class="badge badge-award">★ Best Artifact Award</span>
+          <span class="badge badge-neutral">Neuro-Symbolic Edge Agent</span>
+        </div>
+        <h1>AutoDroid-V2: Boosting SLM-based GUI Agents via Neuro-Symbolic Code Generation</h1>
+        <p class="article-lead-text">
+          How uniting offline symbolic UI documentation with single-shot program synthesis enables lightweight on-device Small Language Models (SLMs) to automate mobile apps with 93.1% lower latency and 97.8% fewer tokens.
+        </p>
+        <div class="article-authors">
+          <strong>Authors:</strong> Hao Wen, Shizuo Tian, Borislav Pavlov, Wenjie Du, Yixuan Li, Ge Chang, Shanhui Zhao, Jiacheng Liu, Yunxin Liu, Ya-Qin Zhang, Yuanchun Li*
+        </div>
+        <div class="feature-links" style="margin-top:18px;">
+          <a class="chip-link primary-chip" href="https://arxiv.org/abs/2412.18116" target="_blank" rel="noopener noreferrer">Read Paper (arXiv) ↗</a>
+          <a class="chip-link" href="https://github.com/MobileLLM/AutoDroid-V2" target="_blank" rel="noopener noreferrer">Source Code (GitHub) ↗</a>
+        </div>
+
+        <figure class="article-hero-figure">
+          <img src="../../assets/images/autodroid-v2-overview.svg" alt="AutoDroid-V2 Architecture">
+          <figcaption>Figure 1: AutoDroid-V2 synthesizes structured UI manuals offline so an on-device SLM can emit complete multi-step automation scripts executed locally.</figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="article-toc" aria-label="Table of Contents">
+        <h4>On This Page</h4>
+        <nav>
+          <a href="#challenge">1. The On-Device Bottleneck</a>
+          <a href="#design">2. Two-Stage Code Synthesis</a>
+          <a href="#performance">3. Efficiency &amp; Accuracy</a>
+          <a href="#citation">4. Citation</a>
+        </nav>
+      </aside>
+
+      <article class="article-prose">
+        <section id="challenge">
+          <h2>1. Why Step-Wise Cloud Agents Fail on Personal Phones</h2>
+          <p>
+            Most mobile GUI agents operate in a tight reactive loop: at every single tap or scroll, they serialize the screen state and query a massive cloud LLM. On personal smartphones, this creates three acute problems: (1) sensitive screen contents are streamed continuously to remote servers, (2) multi-step tasks—especially repetitive actions like batch-deleting items—require dozens of LLM calls, and (3) small on-device models (SLMs) easily lose track of long-horizon state transitions when forced to reason one raw UI tree at a time.
+          </p>
+        </section>
+
+        <section id="design">
+          <h2>2. Two-Stage Neuro-Symbolic Script Generation</h2>
+          <p>
+            <strong>AutoDroid-V2</strong> exemplifies our lab’s <em>Neural-Symbolic Synergy</em> and <em>Cloud-Edge Synergy</em> philosophy by shifting from reactive step-wise guessing to document-guided program synthesis:
+          </p>
+          <ul>
+            <li><strong>Stage 1 — UI-Centric App Documentation:</strong> Through automated app exploration, AutoDroid-V2 constructs a compact, symbolic manual of an application’s screens, interactive widgets, state transitions, and verified task demonstrations—compressing noisy XML hierarchies into clean domain APIs.</li>
+            <li><strong>Stage 2 — On-Device SLM Multi-Step Code Generation:</strong> At runtime on the user’s phone, a compact fine-tuned SLM retrieves only the relevant app manual entries and synthesizes an executable Python-like UI automation script (complete with loops, conditionals, and dynamic element matchers) in a single pass.</li>
+            <li><strong>Sandboxed Local Runtime:</strong> A lightweight on-device interpreter binds abstract script selectors to live UI elements, handles transient pop-ups, and enforces safety assertions without cloud roundtrips.</li>
+          </ul>
+
+          <div class="callout-box">
+            <p><strong>Why Code Matters:</strong> A task like <em>“Delete all recordings older than May”</em> takes 30+ sequential LLM calls in step-wise agents, but only a single 6-line <code>for</code> loop in AutoDroid-V2.</p>
+          </div>
+        </section>
+
+        <section id="performance">
+          <h2>3. Key Evaluation Results</h2>
+          <ul>
+            <li><strong>−93.1% Inference Latency:</strong> Eliminates repeated per-action LLM decoding overhead across multi-step mobile tasks.</li>
+            <li><strong>−97.8% Input Token Consumption:</strong> Compact symbolic app docs replace repetitive full-screen XML dumps.</li>
+            <li><strong>Strong On-Device Capability:</strong> Achieves <strong>54.4% task success rate</strong> on DroidTask using local SLMs, outperforming significantly larger step-wise baselines while keeping 100% of runtime user screen data on the device.</li>
+          </ul>
+        </section>
+
+        <section id="citation">
+          <h2>4. BibTeX Citation</h2>
+          <pre class="bibtex-block">@inproceedings{wen2025autodroidv2,
+  title={AutoDroid-V2: Boosting SLM-based GUI Agents via Code Generation},
+  author={Wen, Hao and Tian, Shizuo and Pavlov, Borislav and Du, Wenjie and Li, Yixuan and Chang, Ge and Zhao, Shanhui and Liu, Jiacheng and Liu, Yunxin and Zhang, Ya-Qin and Li, Yuanchun},
+  booktitle={Proceedings of the 23rd ACM International Conference on Mobile Systems, Applications, and Services (MobiSys '25)},
+  year={2025}
+}</pre>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <a href="../aohp/" style="color:var(--muted);font-weight:600;">← Previous: AOHP</a>
+        <a href="../scalewob/" style="color:var(--brand);font-weight:600;">Next Post: ScaleWoB →</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HySI Lab — Hybrid SuperIntelligence Lab</title>
+  <meta name="description" content="Hybrid SuperIntelligence Lab (HySI Lab) advances Human-AI Synergy, Neural-Symbolic Synergy, and Cloud-Edge Synergy.">
+  <meta property="og:title" content="HySI Lab — Hybrid SuperIntelligence Lab">
+  <meta property="og:description" content="Human-AI Synergy · Neural-Symbolic Synergy · Cloud-Edge Synergy.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hysi-lab.github.io/">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-home">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./" aria-label="HySI Lab Home">
+        <img class="brand-mark" src="assets/images/logo.png" alt="HySI Lab Logo" width="36" height="36">
+        <div class="brand-text">
+          <span class="brand-name">HySI <span>Lab</span></span>
+        </div>
+      </a>
+
+      <nav class="site-nav" data-site-nav aria-label="Primary Navigation">
+        <a class="nav-link" href="./" aria-current="page">Home</a>
+        <a class="nav-link" href="research/">Research</a>
+        <a class="nav-link" href="blog/">Blog</a>
+        <a class="nav-link" href="products/">Products</a>
+        <a class="nav-link" href="about/">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- Full-Viewport Dazzling Cosmic Hero (Photorealistic Cosmos + Animated Star-Rings + Live Starfield) -->
+    <section class="hero-section">
+      <!-- Photorealistic Dazzling Galaxy, Ringed Planet & Realistic Small Human + Robot -->
+      <div class="hero-bg-img" aria-hidden="true"></div>
+
+      <!-- Animated Luminous Vector Cosmic Star-Rings Overlay -->
+      <div class="hero-canvas" aria-hidden="true">
+        <div class="hero-rings-layer">
+          <svg class="cosmos-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="galaxyBloom" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff4da" stop-opacity="0.42"/>
+                <stop offset="35%" stop-color="#9ec5ff" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#04060d" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="galaxyRingA" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7fb5ff" stop-opacity="0.06"/>
+                <stop offset="28%" stop-color="#dcebff" stop-opacity="0.65"/>
+                <stop offset="56%" stop-color="#ffebc6" stop-opacity="0.72"/>
+                <stop offset="84%" stop-color="#98bfff" stop-opacity="0.34"/>
+                <stop offset="100%" stop-color="#7fb5ff" stop-opacity="0.04"/>
+              </linearGradient>
+              <linearGradient id="planetRingGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8cbaff" stop-opacity="0.08"/>
+                <stop offset="45%" stop-color="#e8f2ff" stop-opacity="0.78"/>
+                <stop offset="75%" stop-color="#ffe7bf" stop-opacity="0.52"/>
+                <stop offset="100%" stop-color="#8cbaff" stop-opacity="0.1"/>
+              </linearGradient>
+              <filter id="starBloom" x="-120%" y="-120%" width="340%" height="340%">
+                <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Soft Breathing Core Luminance over the Spiral Galaxy -->
+            <ellipse cx="1115" cy="378" rx="220" ry="96" transform="rotate(17 1115 378)" fill="url(#galaxyBloom)" class="cosmic-breathe"/>
+
+            <!-- Animated Orbital Star-Rings Sweeping Around the Spiral Galaxy -->
+            <g transform="translate(1115 378) rotate(17)">
+              <ellipse cx="0" cy="0" rx="340" ry="112" stroke="url(#galaxyRingA)" stroke-width="1.15" stroke-opacity="0.52" stroke-dasharray="18 22 4 18" class="ring-flow-1"/>
+              <ellipse cx="0" cy="0" rx="465" ry="154" stroke="url(#galaxyRingA)" stroke-width="1.0" stroke-opacity="0.44" stroke-dasharray="6 20 26 24" class="ring-flow-2"/>
+              <ellipse cx="0" cy="0" rx="610" ry="205" stroke="#cfe3ff" stroke-width="0.9" stroke-opacity="0.32" stroke-dasharray="4 28 14 36" class="ring-flow-3"/>
+
+              <path id="galOrbit1" d="M -340 0 A 340 112 0 1 0 340 0 A 340 112 0 1 0 -340 0" fill="none"/>
+              <path id="galOrbit2" d="M 465 0 A 465 154 0 1 0 -465 0 A 465 154 0 1 0 465 0" fill="none"/>
+              <path id="galOrbit3" d="M -610 0 A 610 205 0 1 0 610 0 A 610 205 0 1 0 -610 0" fill="none"/>
+
+              <circle r="3.4" fill="#fff7e6" filter="url(#starBloom)">
+                <animateMotion dur="22s" repeatCount="indefinite">
+                  <mpath href="#galOrbit1"/>
+                </animateMotion>
+              </circle>
+              <circle r="2.2" fill="#b7d7ff" filter="url(#starBloom)">
+                <animateMotion dur="22s" begin="-11s" repeatCount="indefinite">
+                  <mpath href="#galOrbit1"/>
+                </animateMotion>
+              </circle>
+              <circle r="3.8" fill="#ffffff" filter="url(#starBloom)">
+                <animateMotion dur="34s" begin="-6s" repeatCount="indefinite">
+                  <mpath href="#galOrbit2"/>
+                </animateMotion>
+              </circle>
+              <circle r="2.6" fill="#ffe6ba" filter="url(#starBloom)">
+                <animateMotion dur="48s" begin="-18s" repeatCount="indefinite">
+                  <mpath href="#galOrbit3"/>
+                </animateMotion>
+              </circle>
+            </g>
+
+            <!-- Animated Luminous Star-Rings Aligned with the Upper-Right Ringed Planet -->
+            <g transform="translate(1312 222) rotate(-23)">
+              <ellipse cx="0" cy="0" rx="260" ry="62" stroke="url(#planetRingGlow)" stroke-width="1.35" stroke-opacity="0.68" stroke-dasharray="14 16 3 14" class="ring-flow-1"/>
+              <ellipse cx="0" cy="0" rx="318" ry="78" stroke="#d8e9ff" stroke-width="1.0" stroke-opacity="0.46" stroke-dasharray="5 18 20 20" class="ring-flow-2"/>
+
+              <path id="planetOrbit1" d="M -260 0 A 260 62 0 1 0 260 0 A 260 62 0 1 0 -260 0" fill="none"/>
+              <path id="planetOrbit2" d="M 318 0 A 318 78 0 1 0 -318 0 A 318 78 0 1 0 318 0" fill="none"/>
+
+              <circle r="3.2" fill="#ffffff" filter="url(#starBloom)">
+                <animateMotion dur="18s" repeatCount="indefinite">
+                  <mpath href="#planetOrbit1"/>
+                </animateMotion>
+              </circle>
+              <circle r="2.5" fill="#ffe8c2" filter="url(#starBloom)">
+                <animateMotion dur="29s" begin="-10s" repeatCount="indefinite">
+                  <mpath href="#planetOrbit2"/>
+                </animateMotion>
+              </circle>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Live Sparkling Starfield, Stardust Motes & Graceful Shooting Stars -->
+      <canvas class="hero-particles" data-cosmos-canvas aria-hidden="true"></canvas>
+
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Hybrid <em>SuperIntelligence</em> Lab
+          </h1>
+          <p class="hero-lead">
+            We build next-generation AI agents, neuro-symbolic foundation models, and full-stack operating systems that amplify human capability in the real world.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="research/">
+              Explore Research
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="products/">Products &amp; Systems</a>
+            <a class="btn btn-secondary" href="about/">About the Lab</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="hero-scroll-cue" href="#pillars" aria-label="Scroll to mission and research">
+        <span>Scroll</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- Three Pillars of Hybrid SuperIntelligence -->
+    <section id="pillars" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <h2 class="section-title">Three Dimensions of Hybrid SuperIntelligence</h2>
+            <p class="section-desc">
+              At HySI Lab, “Hybrid” is more than a technical architecture—it defines our values for humanity, our scientific methodology, and the systems we build.
+            </p>
+          </div>
+          <a class="link-arrow" href="about/">
+            Learn more about our mission
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Pillar 1 -->
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-num">01 / AI VALUES</span>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+            </div>
+            <h3>Human-AI Synergy</h3>
+            <p class="pillar-lead">Augmenting human potential through seamless collaboration, never replacing humanity.</p>
+          </article>
+
+          <!-- Pillar 2 -->
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-num">02 / METHODOLOGY</span>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+              </div>
+            </div>
+            <h3>Neural-Symbolic Synergy</h3>
+            <p class="pillar-lead">Uniting neural networks with symbolic structures for efficient, generalizable and trustworthy intelligence.</p>
+          </article>
+
+          <!-- Pillar 3 -->
+          <article class="pillar-card">
+            <div class="pillar-top">
+              <span class="pillar-num">03 / ARCHITECTURE</span>
+              <div class="pillar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><path d="M9 6h6"/><path d="M9 10h6"/></svg>
+              </div>
+            </div>
+            <h3>Cloud-Edge Synergy</h3>
+            <p class="pillar-lead">Bringing responsive, privacy-preserving intelligence across personal devices and cloud infrastructure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Highlight -->
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <h2 class="section-title">Research Highlight</h2>
+            <p class="section-desc">
+              Flagship projects exemplifying our full-stack pursuit of hybrid superintelligence across embodied robotics co-design, agent operating systems, neuro-symbolic GUI agents, synthetic environments, and parallel test-time reasoning.
+            </p>
+          </div>
+          <div style="display:flex; gap:20px; flex-wrap:wrap;">
+            <a class="link-arrow" href="blog/">
+              All technical posts
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="link-arrow" href="research/">
+              Full publication list
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="featured-stack">
+          <!-- 1. RDUA -->
+          <article class="feature-card">
+            <a class="feature-media" href="https://rdu-agent.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Visit RDUA project page">
+              <img src="assets/images/rdua.jpg" alt="RDUA Modular Robotic Manipulator Morphology-Control Co-Design" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <div class="feature-badges">
+                <span class="badge">Embodied AI &amp; Robotics</span>
+                <span class="badge badge-neutral">arXiv 2026 · Morphology–Control Co-Design</span>
+              </div>
+              <h3 class="feature-title">
+                <a href="https://rdu-agent.github.io/" target="_blank" rel="noopener noreferrer">RDUA: Robot Design-and-Use Agent</a>
+              </h3>
+              <div class="feature-subtitle">
+                Towards Autonomous Embodied Morphology-Control Co-Design for Modular Manipulators
+              </div>
+              <p class="feature-summary">
+                Modular robots enable task-specific morphological adaptation, yet jointly optimizing physical configurations and control policies spans a vast combinatorial space. <strong>RDUA</strong> extends Robot-Use Agents beyond static hardware—empowering simulation-in-the-loop multimodal agents to autonomously co-design modular manipulator morphologies and synthesize task-specific control policies, systematically evaluated on <strong>RDUA-Bench</strong>.
+              </p>
+              <div class="metrics-row">
+                <div class="metric-item">
+                  <strong>100 Tasks</strong>
+                  <span>Manipulation benchmark suite in RDUA-Bench</span>
+                </div>
+                <div class="metric-item">
+                  <strong>30 Envs</strong>
+                  <span>Geometrically constrained physical worlds</span>
+                </div>
+                <div class="metric-item">
+                  <strong>Co-Design</strong>
+                  <span>Joint morphology &amp; control policy synthesis</span>
+                </div>
+              </div>
+              <div class="feature-links">
+                <a class="chip-link primary-chip" href="https://rdu-agent.github.io/" target="_blank" rel="noopener noreferrer">Project Page ↗</a>
+                <a class="chip-link" href="https://arxiv.org/html/2612.30328v1" target="_blank" rel="noopener noreferrer">Paper (arXiv) ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. AOHP -->
+          <article class="feature-card">
+            <a class="feature-media" href="blog/aohp/" aria-label="Read AOHP overview post">
+              <img src="assets/images/aohp.webp" alt="AOHP System Architecture Diagram" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <div class="feature-badges">
+                <span class="badge">Agent OS &amp; Harness</span>
+                <span class="badge badge-neutral">arXiv 2026 · Open-Source AOSP</span>
+              </div>
+              <h3 class="feature-title">
+                <a href="blog/aohp/">AOHP: Android Open Harness Project</a>
+              </h3>
+              <div class="feature-subtitle">
+                An Open-Source OS-Level Agent Harness for Personalized, Efficient, and Secure Interaction
+              </div>
+              <p class="feature-summary">
+                Conventional mobile operating systems are built strictly around human-facing apps, forcing AI agents into brittle screen scraping and unchecked privacy exposure. Built atop AOSP, <strong>AOHP</strong> elevates AI agents to first-class OS actors through unified API/CLI/GUI interfaces, background virtual displays, personalized service composition, and system-enforced taint tracking &amp; data vaults.
+              </p>
+              <div class="metrics-row">
+                <div class="metric-item">
+                  <strong>+21.1%</strong>
+                  <span>Task completion gain on complex cross-app flows</span>
+                </div>
+                <div class="metric-item">
+                  <strong>−51.6%</strong>
+                  <span>Reduction in LLM token consumption</span>
+                </div>
+                <div class="metric-item">
+                  <strong>−44.2%</strong>
+                  <span>End-to-end execution latency reduction</span>
+                </div>
+              </div>
+              <div class="feature-links">
+                <a class="chip-link primary-chip" href="blog/aohp/">Read Post →</a>
+                <a class="chip-link" href="https://arxiv.org/abs/2606.23449" target="_blank" rel="noopener noreferrer">Paper (arXiv) ↗</a>
+                <a class="chip-link" href="https://github.com/aohp-os/aohp" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. AutoDroid-V2 -->
+          <article class="feature-card">
+            <a class="feature-media" href="blog/autodroid-v2/" aria-label="Read AutoDroid-V2 overview post">
+              <img src="assets/images/autodroid-v2-overview.svg" alt="AutoDroid-V2 Neuro-Symbolic Pipeline Diagram" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <div class="feature-badges">
+                <span class="badge">ACM MobiSys 2025</span>
+                <span class="badge badge-award">★ Best Artifact Award</span>
+                <span class="badge badge-neutral">Neuro-Symbolic Edge Agent</span>
+              </div>
+              <h3 class="feature-title">
+                <a href="blog/autodroid-v2/">AutoDroid-V2</a>
+              </h3>
+              <div class="feature-subtitle">
+                Boosting On-Device SLM-based Mobile GUI Agents via Neuro-Symbolic Code Generation
+              </div>
+              <p class="feature-summary">
+                Step-by-step cloud LLM reasoning incurs prohibitive latency, server costs, and screen-privacy leakage on mobile devices. <strong>AutoDroid-V2</strong> reframes GUI task automation as single-shot multi-step <em>program synthesis</em>: it automatically distills app exploration traces into structured UI documentation, enabling lightweight on-device Small Language Models (SLMs) to generate executable scripts run by a local interpreter.
+              </p>
+              <div class="metrics-row">
+                <div class="metric-item">
+                  <strong>−93.1%</strong>
+                  <span>Inference latency vs. step-wise GUI agents</span>
+                </div>
+                <div class="metric-item">
+                  <strong>−97.8%</strong>
+                  <span>Input token overhead reduction</span>
+                </div>
+                <div class="metric-item">
+                  <strong>100% Local</strong>
+                  <span>On-device SLM execution preserving privacy</span>
+                </div>
+              </div>
+              <div class="feature-links">
+                <a class="chip-link primary-chip" href="blog/autodroid-v2/">Read Post →</a>
+                <a class="chip-link" href="https://arxiv.org/abs/2412.18116" target="_blank" rel="noopener noreferrer">Paper (arXiv) ↗</a>
+                <a class="chip-link" href="https://github.com/MobileLLM/AutoDroid-V2" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. ScaleWoB -->
+          <article class="feature-card">
+            <a class="feature-media" href="blog/scalewob/" aria-label="Read ScaleWoB overview post">
+              <img src="assets/images/scalewob.webp" alt="ScaleWoB Simulated Cross-Platform Environments" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <div class="feature-badges">
+                <span class="badge">Agent Environments &amp; RL</span>
+                <span class="badge badge-neutral">arXiv 2026 · Cross-Platform</span>
+              </div>
+              <h3 class="feature-title">
+                <a href="blog/scalewob/">ScaleWoB</a>
+              </h3>
+              <div class="feature-subtitle">
+                Guiding GUI Agents with Coding Agents via Large-Scale Environmental Synthesis
+              </div>
+              <p class="feature-summary">
+                Training and benchmarking GUI agents in real VMs or physical devices suffers from non-deterministic states, heavy container overhead, and noisy reward signals. <strong>ScaleWoB</strong> orchestrates coding agents to synthesize realistic, backend-free interactive web environments across mobile (Android/iOS), desktop (macOS/PC), and vehicle cockpit interfaces—each resettable from a URL with deterministic, code-injected reward validators.
+              </p>
+              <div class="metrics-row">
+                <div class="metric-item">
+                  <strong>100+</strong>
+                  <span>Interactive synthesized OS &amp; app environments</span>
+                </div>
+                <div class="metric-item">
+                  <strong>5,000+</strong>
+                  <span>Tasks with deterministic rule-based rewards</span>
+                </div>
+                <div class="metric-item">
+                  <strong>Zero-VM</strong>
+                  <span>URL-served backend-free instant resets</span>
+                </div>
+              </div>
+              <div class="feature-links">
+                <a class="chip-link primary-chip" href="blog/scalewob/">Read Post →</a>
+                <a class="chip-link" href="https://scalewob.github.io/" target="_blank" rel="noopener noreferrer">Live Environments ↗</a>
+                <a class="chip-link" href="https://arxiv.org/abs/2605.25160" target="_blank" rel="noopener noreferrer">Paper (arXiv) ↗</a>
+                <a class="chip-link" href="https://github.com/ScaleWoB/ScaleWoB" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. ParaThinker -->
+          <article class="feature-card">
+            <a class="feature-media" href="blog/parathinker/" aria-label="Read ParaThinker overview post">
+              <img src="assets/images/parathinker_figmain.jpg" alt="ParaThinker Native Parallel Reasoning Architecture" loading="lazy">
+            </a>
+            <div class="feature-body">
+              <div class="feature-badges">
+                <span class="badge">EMNLP 2026</span>
+                <span class="badge badge-neutral">Test-Time Compute Scaling</span>
+              </div>
+              <h3 class="feature-title">
+                <a href="blog/parathinker/">ParaThinker</a>
+              </h3>
+              <div class="feature-subtitle">
+                Native Parallel Thinking as a New Paradigm to Scale LLM Test-Time Compute
+              </div>
+              <p class="feature-summary">
+                Scaling test-time compute via ever-longer sequential chains of thought hits a ceiling caused by <em>Tunnel Vision</em>, where early suboptimal token choices lock the model into flawed reasoning trajectories. <strong>ParaThinker</strong> trains LLMs to scale in <em>width</em>—natively generating multiple diverse reasoning paths in parallel using specialized <code>&lt;think i&gt;</code> control tokens, thought-specific positional embeddings, and shared-KV two-stage attention before synthesizing a unified answer.
+              </p>
+              <div class="metrics-row">
+                <div class="metric-item">
+                  <strong>+12.3%</strong>
+                  <span>Accuracy gain on 1.5B models (+7.5% on 7B)</span>
+                </div>
+                <div class="metric-item">
+                  <strong>8× Width</strong>
+                  <span>Native parallel paths without external verifiers</span>
+                </div>
+                <div class="metric-item">
+                  <strong>7.1%</strong>
+                  <span>Minimal wall-clock latency overhead via vLLM</span>
+                </div>
+              </div>
+              <div class="feature-links">
+                <a class="chip-link primary-chip" href="blog/parathinker/">Read Post →</a>
+                <a class="chip-link" href="https://arxiv.org/abs/2509.04475" target="_blank" rel="noopener noreferrer">Paper (arXiv) ↗</a>
+                <a class="chip-link" href="https://github.com/MobileLLM/ParaThinker" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="chip-link" href="https://huggingface.co/Leslie04/ParaThinker-1.5B" target="_blank" rel="noopener noreferrer">HuggingFace ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest News Section -->
+    <section id="news" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-copy">
+            <h2 class="section-title">Recent News</h2>
+            <p class="section-desc">
+              Publications, open-source releases, awards, and milestones from HySI Lab researchers and collaborators.
+            </p>
+          </div>
+        </div>
+
+        <div class="news-ledger" data-news-ledger>
+          <div class="news-item">
+            <span class="news-date">2026.12</span>
+            <span class="news-tag">ICLR 2027</span>
+            <div class="news-text">
+              Four papers on <strong>neuro-symbolic AI, GUI agents, and embodied agents</strong> accepted to <strong>ICLR 2027</strong>! Congratulations to Shizuo, Haodong, Mengxiao, Xinyue, Zhenjia, Hao, Li, and all collaborators.
+            </div>
+          </div>
+
+          <div class="news-item">
+            <span class="news-date">2026.09</span>
+            <span class="news-tag">NeurIPS &amp; ICML</span>
+            <div class="news-text">
+              <strong>LogicSR</strong> (neuro-symbolic logical discovery) accepted to <strong>NeurIPS 2026</strong>, and <strong>AVI-Bench</strong> (audio-visual omni-MLLM benchmark) accepted to <strong>ICML 2026</strong>. Congratulations to Zimeng, Xin, and Feifei!
+            </div>
+          </div>
+
+          <div class="news-item">
+            <span class="news-date">2026.08</span>
+            <span class="news-tag">EMNLP 2026</span>
+            <div class="news-text">
+              Two papers on efficient test-time reasoning—<a href="blog/parathinker/">ParaThinker</a> (native parallel thinking) and <strong>BudgetThinker</strong> (budget-aware reasoning control)—accepted to <strong>EMNLP 2026</strong>!
+            </div>
+          </div>
+
+          <div class="news-item">
+            <span class="news-date">2026.06</span>
+            <span class="news-tag">Open Source</span>
+            <div class="news-text">
+              Released <a href="blog/aohp/">AOHP (Android Open Harness Project)</a> and <a href="blog/scalewob/">ScaleWoB</a> alongside our new <a href="products/">systems &amp; AIUI products</a>.
+            </div>
+          </div>
+
+          <div class="news-item">
+            <span class="news-date">2026.04</span>
+            <span class="news-tag">ACL 2026</span>
+            <div class="news-text">
+              Two papers on conflicting web reference reasoning and stepwise agentic graph retrieval accepted to <strong>ACL 2026 Main</strong>! Congratulations to Yizhen, Ge, Jinbo, and Jiacheng.
+            </div>
+          </div>
+
+          <div class="news-item">
+            <span class="news-date">2026.04</span>
+            <span class="news-tag">Mobile Systems</span>
+            <div class="news-text">
+              Two papers (<strong>AgentProg</strong> on program-guided long-horizon GUI agents &amp; real-world GUI agent security) accepted to <strong>ACM MobiSys 2026</strong>, plus <strong>V-Droid</strong> accepted to <strong>ACM MobiCom 2026</strong> and two papers in <strong>IEEE TMC 2026</strong>!
+            </div>
+          </div>
+
+          <div class="news-item">
+            <span class="news-date">2026.01</span>
+            <span class="news-tag">ICLR 2026</span>
+            <div class="news-text">
+              Two papers on GUI agents (<strong>ProRe</strong> proactive reasoner-actor rewards and <strong>SMAN-Bench</strong>) accepted to <strong>ICLR 2026</strong>! Congratulations to Gaole and Weikai.
+            </div>
+          </div>
+
+          <div class="news-item">
+            <span class="news-date">2025.06</span>
+            <span class="news-tag">Award</span>
+            <div class="news-text">
+              <a href="blog/autodroid-v2/">AutoDroid-V2</a> won the <strong>Best Artifact Award</strong> at <strong>ACM MobiSys 2025</strong>! Congratulations to Hao Wen, Shizuo Tian, Borislav Pavlov, and the team.
+            </div>
+          </div>
+
+          <!-- Expandable Earlier News -->
+          <div class="news-item hidden-news">
+            <span class="news-date">2025.09</span>
+            <span class="news-tag">EMNLP 2025</span>
+            <div class="news-text">
+              Paper on LLM reasoning ability under strict output length constraints accepted to <strong>EMNLP 2025</strong>. Congratulations to Yi, Han, and Jiaqiang!
+            </div>
+          </div>
+
+          <div class="news-item hidden-news">
+            <span class="news-date">2025.05</span>
+            <span class="news-tag">CVPR 2025</span>
+            <div class="news-text">
+              <strong>GUI-Xplore</strong> (generalizable GUI agents with one exploration) accepted to <strong>CVPR 2025</strong>! Congratulations to Yuchen and Shanhui.
+            </div>
+          </div>
+
+          <div class="news-item hidden-news">
+            <span class="news-date">2025.01</span>
+            <span class="news-tag">Systems</span>
+            <div class="news-text">
+              Papers accepted to <strong>EuroSys 2025</strong> (LoRA LMM for edge vision), <strong>MobiCom 2025</strong> (LLM-Explorer), and <strong>USENIX NSDI 2025</strong> (edge video analytics)!
+            </div>
+          </div>
+
+          <div class="news-item hidden-news">
+            <span class="news-date">2024.08</span>
+            <span class="news-tag">Award</span>
+            <div class="news-text">
+              Prof. Yuanchun Li received the <strong>ACM SIGBED China Rising Star Award</strong>, and <strong>LlamaTouch</strong> + <strong>MobileViews</strong> were accepted to <strong>ACM UIST 2024</strong>.
+            </div>
+          </div>
+
+          <div class="news-item hidden-news">
+            <span class="news-date">2024.06</span>
+            <span class="news-tag">Community</span>
+            <div class="news-text">
+              Successfully hosted the 1st Workshop on Edge Foundation Models (<strong>EdgeFM 2024</strong>) co-located with ACM MobiSys 2024 in Tokyo, and released our widely cited survey on <strong>Personal LLM Agents</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div class="news-footer">
+          <button class="btn btn-secondary btn-sm" type="button" data-news-toggle>
+            Show earlier news (2024–2025)
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand-link" href="./">
+            <img class="brand-mark" src="assets/images/logo.png" alt="HySI Lab Logo" width="32" height="32">
+            <div class="brand-text">
+              <span class="brand-name">HySI <span>Lab</span></span>
+            </div>
+          </a>
+          <p class="footer-desc">
+            Advancing Human-AI Synergy, Neural-Symbolic Synergy, and Cloud-Edge Synergy at the Institute for AI Industry Research (AIR), Tsinghua University.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Links</h4>
+          <ul>
+            <li><a href="https://yuanchun-li.github.io/" target="_blank" rel="noopener noreferrer">PI: Yuanchun Li ↗</a></li>
+            <li><a href="https://github.com/hysi-lab" target="_blank" rel="noopener noreferrer">GitHub (@hysi-lab) ↗</a></li>
+            <li><a href="https://x.com/yuanchun_li" target="_blank" rel="noopener noreferrer">X (@yuanchun_li) ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Hybrid SuperIntelligence Lab (HySI Lab). All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
